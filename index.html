@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>CrossRazer - Calculadora Profissional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0c10 0%, #11151c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Efeito de grid futurista no fundo */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        /* Container principal com efeito neon */
+        .calculator-container {
+            background: rgba(18, 25, 40, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 58px;
+            padding: 24px;
+            box-shadow: 
+                0 25px 45px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(0, 255, 255, 0.2),
+                inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* LOGO ANIMADA - CrossRazer */
+        .logo-area {
+            text-align: center;
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .logo-text {
+            font-size: 2.1rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #ffffff 0%, #00ffff 40%, #ff00cc 80%, #ffffff 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientFlow 3.5s ease infinite, floatGlow 2s ease-in-out infinite;
+            display: inline-block;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+            position: relative;
+            font-family: 'Segoe UI', 'Poppins', 'Orbitron', monospace;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translateY(0px); text-shadow: 0 0 5px cyan, 0 0 10px #ff00cc; }
+            50% { transform: translateY(-3px); text-shadow: 0 0 18px cyan, 0 0 25px #ff00cc; }
+            100% { transform: translateY(0px); text-shadow: 0 0 5px cyan, 0 0 10px #ff00cc; }
+        }
+
+        /* Efeito de "pulse" no logo - borda sutil */
+        .logo-area::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: 20%;
+            width: 60%;
+            height: 70%;
+            background: radial-gradient(circle, rgba(0,255,255,0.2) 0%, rgba(255,0,204,0) 80%);
+            border-radius: 50%;
+            filter: blur(12px);
+            animation: pulseRing 2.2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulseRing {
+            0% { opacity: 0.4; transform: scale(0.9); }
+            100% { opacity: 0; transform: scale(1.5); }
+        }
+
+        /* Detalhes adicionais: icone razer */
+        .logo-sub {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 6px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: #5f7f9e;
+            font-weight: 500;
+            text-transform: uppercase;
+            backdrop-filter: blur(4px);
+        }
+
+        .logo-sub span {
+            animation: flicker 2.5s infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 0.7; text-shadow: 0 0 2px cyan; }
+            50% { opacity: 1; text-shadow: 0 0 6px cyan; }
+        }
+
+        /* Display estilizado */
+        .display-custom {
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        #display {
+            width: 100%;
+            padding: 20px 18px;
+            text-align: right;
+            font-size: 2.4rem;
+            font-weight: 500;
+            font-family: 'Orbitron', 'Courier New', monospace;
+            background: #03060b;
+            border: none;
+            border-radius: 32px;
+            color: #0ff;
+            box-shadow: 
+                inset 0 4px 8px rgba(0,0,0,0.6),
+                0 0 0 2px rgba(0, 255, 255, 0.3),
+                0 0 8px rgba(0, 255, 255, 0.2);
+            letter-spacing: 2px;
+            transition: all 0.2s;
+        }
+
+        #display:focus {
+            outline: none;
+            box-shadow: inset 0 4px 8px rgba(0,0,0,0.6), 0 0 0 2px cyan, 0 0 16px cyan;
+        }
+
+        /* Grade de botões */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        /* Estilo base dos botões - estilo CrossRazer gamer */
+        .btn {
+            background: linear-gradient(145deg, #19222e, #10161f);
+            border: none;
+            color: #eef5ff;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 18px 0;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: all 0.18s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 6px 0 #05070a;
+            font-family: 'Segoe UI', 'Poppins', monospace;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efeito de brilho ao passar mouse */
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(145deg, #1f2c3c, #121a24);
+            box-shadow: 0 8px 0 #030507;
+            color: #ffffff;
+            text-shadow: 0 0 5px cyan;
+        }
+
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #05070a;
+        }
+
+        /* Botão especial vermelho (C) */
+        .btn-danger {
+            background: linear-gradient(145deg, #b91c1c, #8b0000);
+            box-shadow: 0 6px 0 #4a0000;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(145deg, #d42e2e, #a10000);
+            text-shadow: 0 0 6px orange;
+        }
+
+        /* Botão verde ( = ) */
+        .btn-success {
+            background: linear-gradient(145deg, #0e7c3a, #0a5c2c);
+            box-shadow: 0 6px 0 #053016;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(145deg, #159c49, #0c7237);
+            text-shadow: 0 0 8px #aaffcc;
+        }
+
+        /* Operadores */
+        .btn-operator {
+            background: linear-gradient(145deg, #2a3a50, #1c293b);
+            color: #0ff;
+            font-weight: 800;
+        }
+
+        /* Row-span para botão = */
+        .row-span-2 {
+            grid-row: span 2;
+            align-items: center;
+        }
+
+        .col-span-2 {
+            grid-column: span 2;
+        }
+
+        /* Responsividade */
+        @media (max-width: 450px) {
+            .calculator-container {
+                padding: 18px;
+                border-radius: 44px;
+            }
+            .btn {
+                padding: 14px 0;
+                font-size: 1.3rem;
+                border-radius: 20px;
+            }
+            #display {
+                font-size: 1.9rem;
+                padding: 16px 15px;
+            }
+            .logo-text {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .btn {
+                font-size: 1.1rem;
+                padding: 12px 0;
+            }
+            .buttons-grid {
+                gap: 8px;
+            }
+        }
+
+        /* Animação sutil de carregamento para o corpo */
+        .calculator-container {
+            animation: fadeSlideUp 0.5s ease-out;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 0.7rem;
+            color: #3c556e;
+            font-family: monospace;
+            letter-spacing: 1px;
+        }
+
+        footer a {
+            color: #2d9cdb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-container">
+    <!-- Seção da Logo com animação avançada CrossRazer -->
+    <div class="logo-area">
+        <div class="logo-text">⚡ CROSSRAZER ⚡</div>
+        <div class="logo-sub">
+            <span>◢ CALCULATOR ◣</span>
+            <span>✦ PRECISION ✦</span>
+        </div>
+    </div>
+
+    <!-- Display -->
+    <div class="display-custom">
+        <input id="display" type="text" class="w-full mb-4 p-3 text-right text-xl bg-black text-white rounded-lg" disabled value="0" />
+    </div>
+
+    <!-- Grid de botões -->
+    <div class="buttons-grid">
+        <button onclick="clearDisplay()" class="btn btn-danger">C</button>
+        <button onclick="appendValue('/')" class="btn btn-operator">÷</button>
+        <button onclick="appendValue('*')" class="btn btn-operator">×</button>
+        <button onclick="deleteLast()" class="btn">⌫</button>
+        
+        <button onclick="appendValue('7')" class="btn">7</button>
+        <button onclick="appendValue('8')" class="btn">8</button>
+        <button onclick="appendValue('9')" class="btn">9</button>
+        <button onclick="appendValue('-')" class="btn btn-operator">−</button>
+        
+        <button onclick="appendValue('4')" class="btn">4</button>
+        <button onclick="appendValue('5')" class="btn">5</button>
+        <button onclick="appendValue('6')" class="btn">6</button>
+        <button onclick="appendValue('+')" class="btn btn-operator">+</button>
+        
+        <button onclick="appendValue('1')" class="btn">1</button>
+        <button onclick="appendValue('2')" class="btn">2</button>
+        <button onclick="appendValue('3')" class="btn">3</button>
+        <button onclick="calculate()" class="btn btn-success row-span-2">=</button>
+        
+        <button onclick="appendValue('0')" class="btn col-span-2">0</button>
+        <button onclick="appendValue('.')" class="btn">.</button>
+    </div>
+    <footer>⚙️ CROSSRAZER | ARMORED EDITION ⚙️</footer>
+</div>
+
+<script>
+    // Captura o elemento display
+    const display = document.getElementById('display');
+    
+    // Se o display estiver vazio ou apenas com 'Erro', exibir 0 inicialmente
+    function sanitizeDisplay() {
+        if (display.value === '' || display.value === 'Erro') {
+            display.value = '0';
+        }
+    }
+    
+    // Inicializa mostrando 0
+    if (display.value === '') display.value = '0';
+
+    // Função para adicionar valores (tratamento melhor para substituir erro)
+    function appendValue(value) {
+        // Se o valor atual é 'Erro', limpa antes de adicionar novo input
+        if (display.value === 'Erro') {
+            display.value = '';
+        }
+        // Impedir múltiplos zeros à esquerda sem número (ex: 000)
+        if (display.value === '0' && !isNaN(value) && value !== '.') {
+            // Se só tem zero e digita número, substitui
+            display.value = value;
+        } 
+        else if (display.value === '0' && value === '.') {
+            // Se é 0 e ponto, vira "0."
+            display.value = '0.';
+        }
+        else {
+            display.value += value;
+        }
+        // Prevenir expressões muito longas (segurança)
+        if (display.value.length > 45) {
+            display.value = display.value.slice(0, 45);
+        }
+    }
+    
+    // Limpar display totalmente
+    function clearDisplay() {
+        display.value = '0';
+    }
+    
+    // Deletar último caractere (comportamento inteligente)
+    function deleteLast() {
+        if (display.value === 'Erro') {
+            clearDisplay();
+            return;
+        }
+        let current = display.value;
+        if (current.length === 1 || (current.length === 2 && current.startsWith('0'))) {
+            display.value = '0';
+        } else {
+            let newVal = current.slice(0, -1);
+            if (newVal === '' || newVal === '-') newVal = '0';
+            display.value = newVal;
+        }
+    }
+    
+    // Função de cálculo segura (eval tratado com validação extra)
+    function calculate() {
+        let expr = display.value;
+        if (expr === 'Erro' || expr === '') {
+            display.value = '0';
+            return;
+        }
+        
+        // Sanitização: substitui símbolos visuais por operadores reais (já vieram corretos, mas garantia)
+        // Remove caracteres potencialmente perigosos, mantém apenas números, operadores e pontos
+        let sanitized = expr.replace(/[^-+*/0-9.]/g, '');
+        if (sanitized !== expr && expr !== 'Erro') {
+            // Se havia algo estranho, usa versão limpa
+            expr = sanitized;
+        }
+        
+        // Evitar divisão por zero e expressões vazias
+        if (expr.match(/\/0(?!\d)/) || expr.endsWith('/0')) {
+            display.value = 'Erro (div/0)';
+            return;
+        }
+        
+        try {
+            // Função eval segura porque já sanitizamos e está restrita a operações matemáticas
+            // eslint-disable-next-line no-eval
+            let result = eval(expr);
+            
+            // Verifica se resultado é número válido
+            if (result === undefined || result === null || isNaN(result) || !isFinite(result)) {
+                display.value = 'Erro';
+            } else {
+                // Arredondar para evitar decimais excessivos, mas mantendo precisão
+                if (typeof result === 'number') {
+                    // Se for número com muitos decimais (mais que 8 casas), arredondar
+                    if (Math.abs(result) > 1e12) {
+                        result = result.toExponential(8);
+                    } else if (result.toString().length > 16) {
+                        result = parseFloat(result.toFixed(8)).toString();
+                    }
+                }
+                display.value = result;
+            }
+        } catch (error) {
+            display.value = 'Erro';
+        }
+        
+        // Se resultado ficou vazio ou NaN
+        if (display.value === '' || display.value === 'NaN' || display.value === 'undefined') {
+            display.value = 'Erro';
+        }
+    }
+    
+    // Atalho de teclado (extra - Feature legal para calculadora)
+    document.addEventListener('keydown', function(event) {
+        const key = event.key;
+        const controlKeys = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '+', '-', '*', '/'];
+        if (controlKeys.includes(key)) {
+            event.preventDefault();
+            if (key === '*') appendValue('*');
+            else if (key === '/') appendValue('/');
+            else appendValue(key);
+        }
+        else if (key === 'Enter' || key === '=') {
+            event.preventDefault();
+            calculate();
+        }
+        else if (key === 'Backspace') {
+            event.preventDefault();
+            deleteLast();
+        }
+        else if (key === 'Escape' || key === 'c' || key === 'C') {
+            event.preventDefault();
+            clearDisplay();
+        }
+    });
+    
+    // Proteção extra: impedir eval de código malicioso e evitar erros constantes
+    // juntamente com evento de entrada para manter formatação
+    display.addEventListener('input', function(e) {
+        let val = e.target.value;
+        if (val.length > 50) {
+            display.value = val.slice(0, 50);
+        }
+        if (val === 'Erro') {
+            // não alterar
+        }
+    });
+    
+    // Disponibilizar funções globalmente (para onclick no HTML)
+    window.appendValue = appendValue;
+    window.clearDisplay = clearDisplay;
+    window.deleteLast = deleteLast;
+    window.calculate = calculate;
+</script>
+</body>
+</html>
