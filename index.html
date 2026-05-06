@@ -50,10 +50,55 @@
             transition: all 0.3s ease;
         }
 
+        /* RELÓGIO DIGITAL ACIMA DO NOME */
+        .digital-clock {
+            text-align: center;
+            margin-bottom: 12px;
+            font-family: 'Orbitron', 'Courier New', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #00ffff, #ffffff, #00ffff);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: clockGlow 2s ease-in-out infinite, gradientFlow 3s ease infinite;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+            position: relative;
+        }
+
+        @keyframes clockGlow {
+            0%, 100% { filter: drop-shadow(0 0 2px cyan); opacity: 1; }
+            50% { filter: drop-shadow(0 0 12px cyan); opacity: 1; }
+        }
+
+        /* Animação de gradiente para o relógio */
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Separador decorativo entre relógio e logo */
+        .clock-separator {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, cyan, #ff00cc, cyan, transparent);
+            margin: 8px auto 12px auto;
+            border-radius: 4px;
+            animation: separatorPulse 2s infinite;
+        }
+
+        @keyframes separatorPulse {
+            0%, 100% { opacity: 0.4; width: 80px; }
+            50% { opacity: 1; width: 100px; }
+        }
+
         /* LOGO ANIMADA - CrossRazer */
         .logo-area {
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 20px;
             position: relative;
         }
 
@@ -66,14 +111,14 @@
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: gradientFlow 3.5s ease infinite, floatGlow 2s ease-in-out infinite;
+            animation: gradientFlowLogo 3.5s ease infinite, floatGlow 2s ease-in-out infinite;
             display: inline-block;
             text-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
             position: relative;
             font-family: 'Segoe UI', 'Poppins', 'Orbitron', monospace;
         }
 
-        @keyframes gradientFlow {
+        @keyframes gradientFlowLogo {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
@@ -275,6 +320,10 @@
             .logo-text {
                 font-size: 1.8rem;
             }
+            .digital-clock {
+                font-size: 1.5rem;
+                letter-spacing: 2px;
+            }
         }
 
         @media (max-width: 380px) {
@@ -284,6 +333,9 @@
             }
             .buttons-grid {
                 gap: 8px;
+            }
+            .digital-clock {
+                font-size: 1.3rem;
             }
         }
 
@@ -316,11 +368,21 @@
             color: #2d9cdb;
             text-decoration: none;
         }
+
+        /* Efeito de brilho no relógio ao passar mouse */
+        .digital-clock:hover {
+            animation: clockGlow 0.5s ease-in-out infinite;
+            cursor: default;
+        }
     </style>
 </head>
 <body>
 
 <div class="calculator-container">
+    <!-- RELÓGIO DIGITAL ACIMA DO NOME CROSSRAZER -->
+    <div class="digital-clock" id="digitalClock">--:--:--</div>
+    <div class="clock-separator"></div>
+    
     <!-- Seção da Logo com animação avançada CrossRazer -->
     <div class="logo-area">
         <div class="logo-text">⚡ CROSSRAZER ⚡</div>
@@ -364,6 +426,30 @@
 </div>
 
 <script>
+    // ==================== RELÓGIO DIGITAL ====================
+    function updateClock() {
+        const now = new Date();
+        let hours = now.getHours();
+        let minutes = now.getMinutes();
+        let seconds = now.getSeconds();
+        
+        // Formatação com zero à esquerda
+        hours = hours < 10 ? '0' + hours : hours;
+        minutes = minutes < 10 ? '0' + minutes : minutes;
+        seconds = seconds < 10 ? '0' + seconds : seconds;
+        
+        const timeString = `${hours}:${minutes}:${seconds}`;
+        const clockElement = document.getElementById('digitalClock');
+        if (clockElement) {
+            clockElement.textContent = timeString;
+        }
+    }
+    
+    // Iniciar o relógio e atualizar a cada segundo
+    updateClock();
+    setInterval(updateClock, 1000);
+    
+    // ==================== FUNCIONALIDADES DA CALCULADORA ====================
     // Captura o elemento display
     const display = document.getElementById('display');
     
@@ -440,7 +526,10 @@
         
         // Evitar divisão por zero e expressões vazias
         if (expr.match(/\/0(?!\d)/) || expr.endsWith('/0')) {
-            display.value = 'Erro (div/0)';
+            display.value = 'Erro';
+            setTimeout(() => {
+                if (display.value === 'Erro') display.value = '0';
+            }, 1500);
             return;
         }
         
@@ -452,6 +541,9 @@
             // Verifica se resultado é número válido
             if (result === undefined || result === null || isNaN(result) || !isFinite(result)) {
                 display.value = 'Erro';
+                setTimeout(() => {
+                    if (display.value === 'Erro') display.value = '0';
+                }, 1500);
             } else {
                 // Arredondar para evitar decimais excessivos, mas mantendo precisão
                 if (typeof result === 'number') {
@@ -466,11 +558,17 @@
             }
         } catch (error) {
             display.value = 'Erro';
+            setTimeout(() => {
+                if (display.value === 'Erro') display.value = '0';
+            }, 1500);
         }
         
         // Se resultado ficou vazio ou NaN
         if (display.value === '' || display.value === 'NaN' || display.value === 'undefined') {
             display.value = 'Erro';
+            setTimeout(() => {
+                if (display.value === 'Erro') display.value = '0';
+            }, 1500);
         }
     }
     
