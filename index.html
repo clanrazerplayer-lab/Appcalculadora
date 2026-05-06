@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>CrossRazer - Calculadora Profissional</title>
+    <title>CrossRazer - Calculadora Multi Funções</title>
     <style>
         * {
             margin: 0;
@@ -12,8 +12,14 @@
             user-select: none;
         }
 
+        /* FUNDO COM SUA LOGO PERSONALIZADA + OVERLAY ESCURO */
         body {
-            background: linear-gradient(145deg, #0a0c10 0%, #11151c 100%);
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://i.ibb.co/zTtq65rq/MINHA-LOGO.png');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -24,7 +30,7 @@
             overflow-x: hidden;
         }
 
-        /* Efeito de grid futurista no fundo */
+        /* Efeito de grid futurista opcional (mantido) */
         body::before {
             content: "";
             position: absolute;
@@ -37,9 +43,9 @@
             pointer-events: none;
         }
 
-        /* Container principal com efeito neon */
+        /* Container principal com efeito neon e maior contraste */
         .calculator-container {
-            background: rgba(18, 25, 40, 0.75);
+            background: rgba(18, 25, 40, 0.85);
             backdrop-filter: blur(12px);
             border-radius: 58px;
             padding: 24px;
@@ -48,6 +54,8 @@
                 0 0 0 1px rgba(0, 255, 255, 0.2),
                 inset 0 1px 1px rgba(255, 255, 255, 0.1);
             transition: all 0.3s ease;
+            width: 100%;
+            max-width: 520px;
         }
 
         /* RELÓGIO DIGITAL ACIMA DO NOME */
@@ -73,7 +81,6 @@
             50% { filter: drop-shadow(0 0 12px cyan); opacity: 1; }
         }
 
-        /* Animação de gradiente para o relógio */
         @keyframes gradientFlow {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
@@ -130,7 +137,7 @@
             100% { transform: translateY(0px); text-shadow: 0 0 5px cyan, 0 0 10px #ff00cc; }
         }
 
-        /* Efeito de "pulse" no logo - borda sutil */
+        /* Efeito de "pulse" no logo */
         .logo-area::before {
             content: "";
             position: absolute;
@@ -150,7 +157,6 @@
             100% { opacity: 0; transform: scale(1.5); }
         }
 
-        /* Detalhes adicionais: icone razer */
         .logo-sub {
             display: flex;
             justify-content: center;
@@ -175,7 +181,7 @@
 
         /* Display estilizado */
         .display-custom {
-            margin-bottom: 28px;
+            margin-bottom: 20px;
             position: relative;
         }
 
@@ -183,7 +189,7 @@
             width: 100%;
             padding: 20px 18px;
             text-align: right;
-            font-size: 2.4rem;
+            font-size: 2.2rem;
             font-weight: 500;
             font-family: 'Orbitron', 'Courier New', monospace;
             background: #03060b;
@@ -203,36 +209,70 @@
             box-shadow: inset 0 4px 8px rgba(0,0,0,0.6), 0 0 0 2px cyan, 0 0 16px cyan;
         }
 
+        /* Indicador de modo */
+        .mode-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            background: linear-gradient(145deg, #1a2535, #0f1722);
+            border: none;
+            color: #8aa0bb;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: monospace;
+            letter-spacing: 1px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(145deg, #00aaff, #0088cc);
+            color: white;
+            box-shadow: 0 0 10px cyan;
+            text-shadow: 0 0 3px white;
+        }
+
+        .mode-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(145deg, #2a3a55, #182435);
+            color: cyan;
+        }
+
         /* Grade de botões */
         .buttons-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
+            gap: 10px;
         }
 
-        /* Estilo base dos botões - estilo CrossRazer gamer */
         .btn {
             background: linear-gradient(145deg, #19222e, #10161f);
             border: none;
             color: #eef5ff;
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             font-weight: 600;
-            padding: 18px 0;
-            border-radius: 24px;
+            padding: 15px 0;
+            border-radius: 20px;
             cursor: pointer;
             transition: all 0.18s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-            box-shadow: 0 6px 0 #05070a;
+            box-shadow: 0 5px 0 #05070a;
             font-family: 'Segoe UI', 'Poppins', monospace;
-            letter-spacing: 1px;
             display: flex;
             align-items: center;
             justify-content: center;
-            backdrop-filter: blur(4px);
             position: relative;
             overflow: hidden;
         }
 
-        /* Efeito de brilho ao passar mouse */
         .btn::before {
             content: "";
             position: absolute;
@@ -251,7 +291,7 @@
         .btn:hover {
             transform: translateY(-2px);
             background: linear-gradient(145deg, #1f2c3c, #121a24);
-            box-shadow: 0 8px 0 #030507;
+            box-shadow: 0 7px 0 #030507;
             color: #ffffff;
             text-shadow: 0 0 5px cyan;
         }
@@ -261,38 +301,28 @@
             box-shadow: 0 2px 0 #05070a;
         }
 
-        /* Botão especial vermelho (C) */
         .btn-danger {
             background: linear-gradient(145deg, #b91c1c, #8b0000);
-            box-shadow: 0 6px 0 #4a0000;
-            color: white;
+            box-shadow: 0 5px 0 #4a0000;
         }
 
-        .btn-danger:hover {
-            background: linear-gradient(145deg, #d42e2e, #a10000);
-            text-shadow: 0 0 6px orange;
-        }
-
-        /* Botão verde ( = ) */
         .btn-success {
             background: linear-gradient(145deg, #0e7c3a, #0a5c2c);
-            box-shadow: 0 6px 0 #053016;
-            color: white;
+            box-shadow: 0 5px 0 #053016;
         }
 
-        .btn-success:hover {
-            background: linear-gradient(145deg, #159c49, #0c7237);
-            text-shadow: 0 0 8px #aaffcc;
-        }
-
-        /* Operadores */
         .btn-operator {
             background: linear-gradient(145deg, #2a3a50, #1c293b);
             color: #0ff;
             font-weight: 800;
         }
 
-        /* Row-span para botão = */
+        .btn-scientific {
+            background: linear-gradient(145deg, #5a3a6e, #3a2a4e);
+            color: #ddaaff;
+            font-size: 1rem;
+        }
+
         .row-span-2 {
             grid-row: span 2;
             align-items: center;
@@ -302,44 +332,29 @@
             grid-column: span 2;
         }
 
-        /* Responsividade */
-        @media (max-width: 450px) {
+        @media (max-width: 500px) {
             .calculator-container {
                 padding: 18px;
-                border-radius: 44px;
             }
             .btn {
-                padding: 14px 0;
-                font-size: 1.3rem;
-                border-radius: 20px;
+                padding: 12px 0;
+                font-size: 1.1rem;
             }
-            #display {
-                font-size: 1.9rem;
-                padding: 16px 15px;
-            }
-            .logo-text {
-                font-size: 1.8rem;
+            .mode-btn {
+                font-size: 0.65rem;
+                padding: 6px 8px;
             }
             .digital-clock {
                 font-size: 1.5rem;
-                letter-spacing: 2px;
+            }
+            .logo-text {
+                font-size: 1.6rem;
+            }
+            .btn-scientific {
+                font-size: 0.85rem;
             }
         }
 
-        @media (max-width: 380px) {
-            .btn {
-                font-size: 1.1rem;
-                padding: 12px 0;
-            }
-            .buttons-grid {
-                gap: 8px;
-            }
-            .digital-clock {
-                font-size: 1.3rem;
-            }
-        }
-
-        /* Animação sutil de carregamento para o corpo */
         .calculator-container {
             animation: fadeSlideUp 0.5s ease-out;
         }
@@ -358,71 +373,38 @@
         footer {
             text-align: center;
             margin-top: 18px;
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             color: #3c556e;
             font-family: monospace;
-            letter-spacing: 1px;
-        }
-
-        footer a {
-            color: #2d9cdb;
-            text-decoration: none;
-        }
-
-        /* Efeito de brilho no relógio ao passar mouse */
-        .digital-clock:hover {
-            animation: clockGlow 0.5s ease-in-out infinite;
-            cursor: default;
         }
     </style>
 </head>
 <body>
 
 <div class="calculator-container">
-    <!-- RELÓGIO DIGITAL ACIMA DO NOME CROSSRAZER -->
     <div class="digital-clock" id="digitalClock">--:--:--</div>
     <div class="clock-separator"></div>
     
-    <!-- Seção da Logo com animação avançada CrossRazer -->
     <div class="logo-area">
         <div class="logo-text">⚡ CROSSRAZER ⚡</div>
         <div class="logo-sub">
-            <span>◢ CALCULATOR ◣</span>
-            <span>✦ PRECISION ✦</span>
+            <span>◢ MULTI-FUNCTIONS ◣</span>
+            <span>✦ SCIENTIFIC ✦</span>
         </div>
     </div>
 
-    <!-- Display -->
     <div class="display-custom">
         <input id="display" type="text" class="w-full mb-4 p-3 text-right text-xl bg-black text-white rounded-lg" disabled value="0" />
     </div>
 
-    <!-- Grid de botões -->
-    <div class="buttons-grid">
-        <button onclick="clearDisplay()" class="btn btn-danger">C</button>
-        <button onclick="appendValue('/')" class="btn btn-operator">÷</button>
-        <button onclick="appendValue('*')" class="btn btn-operator">×</button>
-        <button onclick="deleteLast()" class="btn">⌫</button>
-        
-        <button onclick="appendValue('7')" class="btn">7</button>
-        <button onclick="appendValue('8')" class="btn">8</button>
-        <button onclick="appendValue('9')" class="btn">9</button>
-        <button onclick="appendValue('-')" class="btn btn-operator">−</button>
-        
-        <button onclick="appendValue('4')" class="btn">4</button>
-        <button onclick="appendValue('5')" class="btn">5</button>
-        <button onclick="appendValue('6')" class="btn">6</button>
-        <button onclick="appendValue('+')" class="btn btn-operator">+</button>
-        
-        <button onclick="appendValue('1')" class="btn">1</button>
-        <button onclick="appendValue('2')" class="btn">2</button>
-        <button onclick="appendValue('3')" class="btn">3</button>
-        <button onclick="calculate()" class="btn btn-success row-span-2">=</button>
-        
-        <button onclick="appendValue('0')" class="btn col-span-2">0</button>
-        <button onclick="appendValue('.')" class="btn">.</button>
+    <div class="mode-indicator">
+        <button class="mode-btn active" id="modeStandard" onclick="setMode('standard')">📐 PADRÃO</button>
+        <button class="mode-btn" id="modeScientific" onclick="setMode('scientific')">🔬 CIENTÍFICO</button>
+        <button class="mode-btn" id="modeConverter" onclick="setMode('converter')">🔄 CONVERSOR</button>
     </div>
-    <footer>⚙️ CROSSRAZER | ARMORED EDITION ⚙️</footer>
+
+    <div id="buttonsContainer" class="buttons-grid"></div>
+    <footer>⚙️ CROSSRAZER | MULTI-FUNCTIONS | ARMORED EDITION ⚙️</footer>
 </div>
 
 <script>
@@ -432,69 +414,44 @@
         let hours = now.getHours();
         let minutes = now.getMinutes();
         let seconds = now.getSeconds();
-        
-        // Formatação com zero à esquerda
         hours = hours < 10 ? '0' + hours : hours;
         minutes = minutes < 10 ? '0' + minutes : minutes;
         seconds = seconds < 10 ? '0' + seconds : seconds;
-        
         const timeString = `${hours}:${minutes}:${seconds}`;
         const clockElement = document.getElementById('digitalClock');
-        if (clockElement) {
-            clockElement.textContent = timeString;
-        }
+        if (clockElement) clockElement.textContent = timeString;
     }
-    
-    // Iniciar o relógio e atualizar a cada segundo
     updateClock();
     setInterval(updateClock, 1000);
     
-    // ==================== FUNCIONALIDADES DA CALCULADORA ====================
-    // Captura o elemento display
+    // ==================== VARIÁVEIS GLOBAIS ====================
+    let currentMode = 'standard';
     const display = document.getElementById('display');
-    
-    // Se o display estiver vazio ou apenas com 'Erro', exibir 0 inicialmente
-    function sanitizeDisplay() {
-        if (display.value === '' || display.value === 'Erro') {
-            display.value = '0';
-        }
-    }
-    
-    // Inicializa mostrando 0
     if (display.value === '') display.value = '0';
-
-    // Função para adicionar valores (tratamento melhor para substituir erro)
+    
+    // ==================== FUNÇÕES BASE ====================
     function appendValue(value) {
-        // Se o valor atual é 'Erro', limpa antes de adicionar novo input
-        if (display.value === 'Erro') {
+        if (display.value === 'Erro' || display.value === 'Infinity') {
             display.value = '';
         }
-        // Impedir múltiplos zeros à esquerda sem número (ex: 000)
         if (display.value === '0' && !isNaN(value) && value !== '.') {
-            // Se só tem zero e digita número, substitui
             display.value = value;
         } 
         else if (display.value === '0' && value === '.') {
-            // Se é 0 e ponto, vira "0."
             display.value = '0.';
         }
         else {
             display.value += value;
         }
-        // Prevenir expressões muito longas (segurança)
-        if (display.value.length > 45) {
-            display.value = display.value.slice(0, 45);
-        }
+        if (display.value.length > 45) display.value = display.value.slice(0, 45);
     }
     
-    // Limpar display totalmente
     function clearDisplay() {
         display.value = '0';
     }
     
-    // Deletar último caractere (comportamento inteligente)
     function deleteLast() {
-        if (display.value === 'Erro') {
+        if (display.value === 'Erro' || display.value === 'Infinity') {
             clearDisplay();
             return;
         }
@@ -508,111 +465,241 @@
         }
     }
     
-    // Função de cálculo segura (eval tratado com validação extra)
     function calculate() {
         let expr = display.value;
-        if (expr === 'Erro' || expr === '') {
+        if (expr === 'Erro' || expr === 'Infinity' || expr === '') {
             display.value = '0';
             return;
         }
-        
-        // Sanitização: substitui símbolos visuais por operadores reais (já vieram corretos, mas garantia)
-        // Remove caracteres potencialmente perigosos, mantém apenas números, operadores e pontos
         let sanitized = expr.replace(/[^-+*/0-9.]/g, '');
-        if (sanitized !== expr && expr !== 'Erro') {
-            // Se havia algo estranho, usa versão limpa
-            expr = sanitized;
-        }
+        if (sanitized !== expr && expr !== 'Erro') expr = sanitized;
         
-        // Evitar divisão por zero e expressões vazias
         if (expr.match(/\/0(?!\d)/) || expr.endsWith('/0')) {
             display.value = 'Erro';
-            setTimeout(() => {
-                if (display.value === 'Erro') display.value = '0';
-            }, 1500);
+            setTimeout(() => { if (display.value === 'Erro') display.value = '0'; }, 1500);
             return;
         }
         
         try {
-            // Função eval segura porque já sanitizamos e está restrita a operações matemáticas
-            // eslint-disable-next-line no-eval
             let result = eval(expr);
-            
-            // Verifica se resultado é número válido
             if (result === undefined || result === null || isNaN(result) || !isFinite(result)) {
                 display.value = 'Erro';
-                setTimeout(() => {
-                    if (display.value === 'Erro') display.value = '0';
-                }, 1500);
+                setTimeout(() => { if (display.value === 'Erro') display.value = '0'; }, 1500);
             } else {
-                // Arredondar para evitar decimais excessivos, mas mantendo precisão
                 if (typeof result === 'number') {
-                    // Se for número com muitos decimais (mais que 8 casas), arredondar
-                    if (Math.abs(result) > 1e12) {
-                        result = result.toExponential(8);
-                    } else if (result.toString().length > 16) {
-                        result = parseFloat(result.toFixed(8)).toString();
-                    }
+                    if (Math.abs(result) > 1e12) result = result.toExponential(8);
+                    else if (result.toString().length > 16) result = parseFloat(result.toFixed(8)).toString();
                 }
                 display.value = result;
             }
         } catch (error) {
             display.value = 'Erro';
-            setTimeout(() => {
-                if (display.value === 'Erro') display.value = '0';
-            }, 1500);
-        }
-        
-        // Se resultado ficou vazio ou NaN
-        if (display.value === '' || display.value === 'NaN' || display.value === 'undefined') {
-            display.value = 'Erro';
-            setTimeout(() => {
-                if (display.value === 'Erro') display.value = '0';
-            }, 1500);
+            setTimeout(() => { if (display.value === 'Erro') display.value = '0'; }, 1500);
         }
     }
     
-    // Atalho de teclado (extra - Feature legal para calculadora)
+    // ==================== FUNÇÕES CIENTÍFICAS ====================
+    function scientificFunction(func) {
+        let val = parseFloat(display.value);
+        if (isNaN(val)) {
+            display.value = 'Erro';
+            return;
+        }
+        let result;
+        switch(func) {
+            case 'sqrt': result = Math.sqrt(val); break;
+            case 'square': result = val * val; break;
+            case 'sin': result = Math.sin(val * Math.PI / 180); break;
+            case 'cos': result = Math.cos(val * Math.PI / 180); break;
+            case 'tan': result = Math.tan(val * Math.PI / 180); break;
+            case 'log': result = Math.log10(val); break;
+            case 'ln': result = Math.log(val); break;
+            case 'exp': result = Math.exp(val); break;
+            case '1/x': result = 1 / val; break;
+            case 'pi': appendValue(Math.PI.toString()); return;
+            case 'e': appendValue(Math.E.toString()); return;
+            default: return;
+        }
+        if (isNaN(result) || !isFinite(result)) {
+            display.value = 'Erro';
+            setTimeout(() => { if (display.value === 'Erro') display.value = '0'; }, 1500);
+        } else {
+            display.value = result;
+        }
+    }
+    
+    // ==================== CONVERSÕES ====================
+    function converter(type) {
+        let val = parseFloat(display.value);
+        if (isNaN(val)) {
+            display.value = 'Erro';
+            return;
+        }
+        let result;
+        switch(type) {
+            case 'cm-in': result = val / 2.54; break;
+            case 'in-cm': result = val * 2.54; break;
+            case 'kg-lb': result = val * 2.20462; break;
+            case 'lb-kg': result = val / 2.20462; break;
+            case 'c-f': result = (val * 9/5) + 32; break;
+            case 'f-c': result = (val - 32) * 5/9; break;
+            case 'm-km': result = val / 1000; break;
+            case 'km-m': result = val * 1000; break;
+            default: return;
+        }
+        display.value = result;
+    }
+    
+    // ==================== GERAR INTERFACE CONFORME MODO ====================
+    function setMode(mode) {
+        currentMode = mode;
+        document.getElementById('modeStandard').classList.remove('active');
+        document.getElementById('modeScientific').classList.remove('active');
+        document.getElementById('modeConverter').classList.remove('active');
+        if (mode === 'standard') document.getElementById('modeStandard').classList.add('active');
+        else if (mode === 'scientific') document.getElementById('modeScientific').classList.add('active');
+        else document.getElementById('modeConverter').classList.add('active');
+        renderButtons();
+    }
+    
+    function renderButtons() {
+        const container = document.getElementById('buttonsContainer');
+        if (!container) return;
+        
+        if (currentMode === 'standard') {
+            container.innerHTML = `
+                <button class="btn btn-danger" onclick="clearDisplay()">C</button>
+                <button class="btn btn-operator" onclick="appendValue('/')">÷</button>
+                <button class="btn btn-operator" onclick="appendValue('*')">×</button>
+                <button class="btn" onclick="deleteLast()">⌫</button>
+                
+                <button class="btn" onclick="appendValue('7')">7</button>
+                <button class="btn" onclick="appendValue('8')">8</button>
+                <button class="btn" onclick="appendValue('9')">9</button>
+                <button class="btn btn-operator" onclick="appendValue('-')">−</button>
+                
+                <button class="btn" onclick="appendValue('4')">4</button>
+                <button class="btn" onclick="appendValue('5')">5</button>
+                <button class="btn" onclick="appendValue('6')">6</button>
+                <button class="btn btn-operator" onclick="appendValue('+')">+</button>
+                
+                <button class="btn" onclick="appendValue('1')">1</button>
+                <button class="btn" onclick="appendValue('2')">2</button>
+                <button class="btn" onclick="appendValue('3')">3</button>
+                <button class="btn btn-success row-span-2" onclick="calculate()">=</button>
+                
+                <button class="btn col-span-2" onclick="appendValue('0')">0</button>
+                <button class="btn" onclick="appendValue('.')">.</button>
+            `;
+        } 
+        else if (currentMode === 'scientific') {
+            container.innerHTML = `
+                <button class="btn btn-danger" onclick="clearDisplay()">C</button>
+                <button class="btn btn-scientific" onclick="scientificFunction('sqrt')">√</button>
+                <button class="btn btn-scientific" onclick="scientificFunction('square')">x²</button>
+                <button class="btn" onclick="deleteLast()">⌫</button>
+                
+                <button class="btn btn-scientific" onclick="scientificFunction('sin')">sin</button>
+                <button class="btn btn-scientific" onclick="scientificFunction('cos')">cos</button>
+                <button class="btn btn-scientific" onclick="scientificFunction('tan')">tan</button>
+                <button class="btn btn-operator" onclick="appendValue('/')">÷</button>
+                
+                <button class="btn btn-scientific" onclick="scientificFunction('log')">log</button>
+                <button class="btn btn-scientific" onclick="scientificFunction('ln')">ln</button>
+                <button class="btn btn-scientific" onclick="scientificFunction('exp')">eˣ</button>
+                <button class="btn btn-operator" onclick="appendValue('*')">×</button>
+                
+                <button class="btn" onclick="appendValue('7')">7</button>
+                <button class="btn" onclick="appendValue('8')">8</button>
+                <button class="btn" onclick="appendValue('9')">9</button>
+                <button class="btn btn-operator" onclick="appendValue('-')">−</button>
+                
+                <button class="btn" onclick="appendValue('4')">4</button>
+                <button class="btn" onclick="appendValue('5')">5</button>
+                <button class="btn" onclick="appendValue('6')">6</button>
+                <button class="btn btn-operator" onclick="appendValue('+')">+</button>
+                
+                <button class="btn" onclick="appendValue('1')">1</button>
+                <button class="btn" onclick="appendValue('2')">2</button>
+                <button class="btn" onclick="appendValue('3')">3</button>
+                <button class="btn btn-success row-span-2" onclick="calculate()">=</button>
+                
+                <button class="btn btn-scientific" onclick="scientificFunction('1/x')">1/x</button>
+                <button class="btn" onclick="appendValue('0')">0</button>
+                <button class="btn" onclick="appendValue('.')">.</button>
+                <button class="btn btn-scientific" onclick="scientificFunction('pi')">π</button>
+                <button class="btn btn-scientific" onclick="scientificFunction('e')">e</button>
+            `;
+        } 
+        else if (currentMode === 'converter') {
+            container.innerHTML = `
+                <button class="btn btn-danger" onclick="clearDisplay()">C</button>
+                <button class="btn btn-scientific" onclick="converter('cm-in')">cm→in</button>
+                <button class="btn btn-scientific" onclick="converter('in-cm')">in→cm</button>
+                <button class="btn" onclick="deleteLast()">⌫</button>
+                
+                <button class="btn btn-scientific" onclick="converter('kg-lb')">kg→lb</button>
+                <button class="btn btn-scientific" onclick="converter('lb-kg')">lb→kg</button>
+                <button class="btn btn-scientific" onclick="converter('c-f')">°C→°F</button>
+                <button class="btn btn-scientific" onclick="converter('f-c')">°F→°C</button>
+                
+                <button class="btn btn-scientific" onclick="converter('m-km')">m→km</button>
+                <button class="btn btn-scientific" onclick="converter('km-m')">km→m</button>
+                <button class="btn" onclick="appendValue('7')">7</button>
+                <button class="btn" onclick="appendValue('8')">8</button>
+                
+                <button class="btn" onclick="appendValue('9')">9</button>
+                <button class="btn" onclick="appendValue('4')">4</button>
+                <button class="btn" onclick="appendValue('5')">5</button>
+                <button class="btn" onclick="appendValue('6')">6</button>
+                
+                <button class="btn" onclick="appendValue('1')">1</button>
+                <button class="btn" onclick="appendValue('2')">2</button>
+                <button class="btn" onclick="appendValue('3')">3</button>
+                <button class="btn btn-success" onclick="calculate()">=</button>
+                
+                <button class="btn col-span-2" onclick="appendValue('0')">0</button>
+                <button class="btn" onclick="appendValue('.')">.</button>
+                <button class="btn btn-operator" onclick="appendValue('+')">+</button>
+                <button class="btn btn-operator" onclick="appendValue('-')">-</button>
+                <button class="btn btn-operator" onclick="appendValue('*')">×</button>
+                <button class="btn btn-operator" onclick="appendValue('/')">÷</button>
+            `;
+        }
+    }
+    
+    // ==================== ATALHOS TECLADO ====================
     document.addEventListener('keydown', function(event) {
         const key = event.key;
-        const controlKeys = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '+', '-', '*', '/'];
-        if (controlKeys.includes(key)) {
+        const nums = ['0','1','2','3','4','5','6','7','8','9','.'];
+        if (nums.includes(key)) {
             event.preventDefault();
-            if (key === '*') appendValue('*');
-            else if (key === '/') appendValue('/');
-            else appendValue(key);
-        }
-        else if (key === 'Enter' || key === '=') {
+            appendValue(key);
+        } else if (key === '+' || key === '-' || key === '*' || key === '/') {
+            event.preventDefault();
+            appendValue(key);
+        } else if (key === 'Enter' || key === '=') {
             event.preventDefault();
             calculate();
-        }
-        else if (key === 'Backspace') {
+        } else if (key === 'Backspace') {
             event.preventDefault();
             deleteLast();
-        }
-        else if (key === 'Escape' || key === 'c' || key === 'C') {
+        } else if (key === 'Escape' || key === 'c' || key === 'C') {
             event.preventDefault();
             clearDisplay();
         }
     });
     
-    // Proteção extra: impedir eval de código malicioso e evitar erros constantes
-    // juntamente com evento de entrada para manter formatação
-    display.addEventListener('input', function(e) {
-        let val = e.target.value;
-        if (val.length > 50) {
-            display.value = val.slice(0, 50);
-        }
-        if (val === 'Erro') {
-            // não alterar
-        }
-    });
-    
-    // Disponibilizar funções globalmente (para onclick no HTML)
+    // Inicialização
     window.appendValue = appendValue;
     window.clearDisplay = clearDisplay;
     window.deleteLast = deleteLast;
     window.calculate = calculate;
+    window.setMode = setMode;
+    window.scientificFunction = scientificFunction;
+    window.converter = converter;
+    
+    renderButtons();
 </script>
 </body>
 </html>
